@@ -3,164 +3,282 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Was blockiert Ihren Stoffwechsel?</title>
+<title>Stoffwechseltyp-Test</title>
 
 <style>
   body {
-    font-family: Calibri, sans-serif;
-    margin: 2em;
-    background: #f8f8f8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Calibri, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f6f8;
     color: #232E5A;
-    line-height: 1.5;
+    line-height: 1.55;
   }
+
+  .container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+  }
+
   h1 {
     color: #367F82;
     text-align: center;
-  }
-  p {
-    max-width: 700px;
-    margin: 0 auto 1.5em auto;
-    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    font-size: 1.9rem;
   }
 
-  form {
-    max-width: 700px;
-    margin: 0 auto;
+  .intro {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.05rem;
   }
 
   fieldset {
     border: none;
-    background: white;
-    padding: 1.5em;
-    border-radius: 12px;
-    margin-bottom: 1.5em;
-    box-shadow: 0 0 5px #ccc;
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
   }
 
   legend {
-    font-weight: bold;
-    margin-bottom: .5em;
-    color: #232E5A;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
   }
 
   button {
     background: #367F82;
     color: white;
     border: none;
-    padding: 0.9em 1.6em;
+    padding: 14px 24px;
     font-size: 1rem;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     display: block;
-    margin: 2em auto;
+    margin: 30px auto;
+    width: 90%;
+    max-width: 300px;
   }
 
   button:hover {
-    background: #285a5c;
+    background: #2f6a6c;
   }
 
   #result {
-    max-width: 700px;
-    margin: 2em auto;
-    padding: 1.5em;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 0 8px #ccc;
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-top: 30px;
   }
 
-  h2 {
+  #result h2 {
     color: #367F82;
+    margin-top: 0;
+  }
+
+  a.cta {
+    display: inline-block;
+    background: #367F82;
+    color: white;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: 600;
+  }
+
+  a.cta:hover {
+    background: #2f6a6c;
   }
 </style>
 </head>
 
 <body>
 
-<h1>Finden Sie heraus, welcher Stoffwechseltyp Sie sind</h1>
+<div class="container">
+  <h1>Ihr Stoffwechseltyp</h1>
 
-<p>
-Beantworten Sie die folgenden Fragen bitte spontan.  
-Es gibt kein Richtig oder Falsch – jede Antwort hilft, Ihr persönliches Muster zu erkennen.
-</p>
+  <p class="intro">
+    Beantworten Sie die folgenden Aussagen spontan.  
+    Es gibt kein Richtig oder Falsch – jede Antwort hilft, Ihr persönliches Muster zu erkennen.
+  </p>
 
-<form id="quizForm">
+  <form id="quizForm">
 
-  <fieldset>
-    <legend>1. Ich fühle mich häufig innerlich angespannt, auch ohne erkennbaren Anlass.</legend>
-    <label><input type="radio" name="q1" value="C2"> Trifft zu</label><br>
-    <label><input type="radio" name="q1" value="C1"> Trifft teilweise zu</label><br>
-    <label><input type="radio" name="q1" value="C0"> Trifft nicht zu</label>
-  </fieldset>
+    <!-- AUTOMATISCH GEMISCHTE 18 FRAGEN -->
 
-  <fieldset>
-    <legend>2. Nach dem Essen fühle ich mich oft müde oder unkonzentriert.</legend>
-    <label><input type="radio" name="q2" value="I2"> Trifft zu</label><br>
-    <label><input type="radio" name="q2" value="I1"> Trifft teilweise zu</label><br>
-    <label><input type="radio" name="q2" value="I0"> Trifft nicht zu</label>
-  </fieldset>
+    <fieldset>
+      <legend>1. Ich habe häufig ein aufgeblähtes Gefühl oder träge Verdauung.</legend>
+      <label><input type="radio" name="q1" value="M2"> Trifft zu</label><br>
+      <label><input type="radio" name="q1" value="M1"> Teilweise</label><br>
+      <label><input type="radio" name="q1" value="M0"> Trifft nicht zu</label>
+    </fieldset>
 
-  <fieldset>
-    <legend>3. Ich habe häufig ein aufgeblähtes Gefühl oder träge Verdauung.</legend>
-    <label><input type="radio" name="q3" value="M2"> Trifft zu</label><br>
-    <label><input type="radio" name="q3" value="M1"> Trifft teilweise zu</label><br>
-    <label><input type="radio" name="q3" value="M0"> Trifft nicht zu</label>
-  </fieldset>
+    <fieldset>
+      <legend>2. Ich habe Schwierigkeiten, meinen Appetit zu kontrollieren – besonders bei Süßem oder schnellen Kohlenhydraten.</legend>
+      <label><input type="radio" name="q2" value="I2"> Trifft zu</label><br>
+      <label><input type="radio" name="q2" value="I1"> Teilweise</label><br>
+      <label><input type="radio" name="q2" value="I0"> Trifft nicht zu</label>
+    </fieldset>
 
-  <button type="button" onclick="auswerten()">Ergebnis anzeigen</button>
-</form>
+    <fieldset>
+      <legend>3. Ich wache oft früh auf (z. B. zwischen 3 und 5 Uhr) und fühle mich dabei unruhig oder gedanklich angespannt.</legend>
+      <label><input type="radio" name="q3" value="C2"> Trifft zu</label><br>
+      <label><input type="radio" name="q3" value="C1"> Teilweise</label><br>
+      <label><input type="radio" name="q3" value="C0"> Trifft nicht zu</label>
+    </fieldset>
 
-<div id="result"></div>
+    <fieldset>
+      <legend>4. Ich bemerke häufig Unregelmäßigkeiten im Stuhlgang.</legend>
+      <label><input type="radio" name="q4" value="M2"> Trifft zu</label><br>
+      <label><input type="radio" name="q4" value="M1"> Teilweise</label><br>
+      <label><input type="radio" name="q4" value="M0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Ich fühle mich tagsüber häufig angespannt, auch wenn kein klarer Auslöser vorhanden ist.</legend>
+      <label><input type="radio" name="q5" value="C2"> Trifft zu</label><br>
+      <label><input type="radio" name="q5" value="C1"> Teilweise</label><br>
+      <label><input type="radio" name="q5" value="C0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>6. Nach dem Essen fühle ich mich oft müde oder unkonzentriert.</legend>
+      <label><input type="radio" name="q6" value="I2"> Trifft zu</label><br>
+      <label><input type="radio" name="q6" value="I1"> Teilweise</label><br>
+      <label><input type="radio" name="q6" value="I0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>7. Ich habe das Gefühl, „unter Strom“ zu stehen – selbst in ruhigen Momenten.</legend>
+      <label><input type="radio" name="q7" value="C2"> Trifft zu</label><br>
+      <label><input type="radio" name="q7" value="C1"> Teilweise</label><br>
+      <label><input type="radio" name="q7" value="C0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>8. Ich habe häufig Heißhunger-Attacken, obwohl ich eigentlich satt sein müsste.</legend>
+      <label><input type="radio" name="q8" value="I2"> Trifft zu</label><br>
+      <label><input type="radio" name="q8" value="I1"> Teilweise</label><br>
+      <label><input type="radio" name="q8" value="I0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>9. Ich habe das Gefühl, dass mein Bauch stärker auf Stresssituationen reagiert.</legend>
+      <label><input type="radio" name="q9" value="M2"> Trifft zu</label><br>
+      <label><input type="radio" name="q9" value="M1"> Teilweise</label><br>
+      <label><input type="radio" name="q9" value="M0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>10. Ich reagiere oft mit Blähungen oder Völlegefühl, selbst nach kleinen Mahlzeiten.</legend>
+      <label><input type="radio" name="q10" value="M2"> Trifft zu</label><br>
+      <label><input type="radio" name="q10" value="M1"> Teilweise</label><br>
+      <label><input type="radio" name="q10" value="M0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>11. Wenn ich eine Mahlzeit auslasse, werde ich schnell gereizt oder fühle mich zittrig.</legend>
+      <label><input type="radio" name="q11" value="I2"> Trifft zu</label><br>
+      <label><input type="radio" name="q11" value="I1"> Teilweise</label><br>
+      <label><input type="radio" name="q11" value="I0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>12. Ich habe das Gefühl, dass mein Körper abends schlecht „herunterfährt“.</legend>
+      <label><input type="radio" name="q12" value="C2"> Trifft zu</label><br>
+      <label><input type="radio" name="q12" value="C1"> Teilweise</label><br>
+      <label><input type="radio" name="q12" value="C0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>13. Ich habe oft das Gefühl, dass Stress meinen Körper stärker beeinflusst als früher.</legend>
+      <label><input type="radio" name="q13" value="C2"> Trifft zu</label><br>
+      <label><input type="radio" name="q13" value="C1"> Teilweise</label><br>
+      <label><input type="radio" name="q13" value="C0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>14. Ich habe häufig Lust auf Essen bei emotionalem Stress – besonders auf Süßes oder Snacks.</legend>
+      <label><input type="radio" name="q14" value="I2"> Trifft zu</label><br>
+      <label><input type="radio" name="q14" value="I1"> Teilweise</label><br>
+      <label><input type="radio" name="q14" value="I0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>15. Meine Verdauung reagiert empfindlich auf bestimmte Lebensmittel.</legend>
+      <label><input type="radio" name="q15" value="M2"> Trifft zu</label><br>
+      <label><input type="radio" name="q15" value="M1"> Teilweise</label><br>
+      <label><input type="radio" name="q15" value="M0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>16. Nach kohlenhydratreichen Mahlzeiten habe ich oft einen Energieeinbruch.</legend>
+      <label><input type="radio" name="q16" value="I2"> Trifft zu</label><br>
+      <label><input type="radio" name="q16" value="I1"> Teilweise</label><br>
+      <label><input type="radio" name="q16" value="I0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>17. Ich schlafe in Stressphasen schlechter ein oder durch.</legend>
+      <label><input type="radio" name="q17" value="C2"> Trifft zu</label><br>
+      <label><input type="radio" name="q17" value="C1"> Teilweise</label><br>
+      <label><input type="radio" name="q17" value="C0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>18. Meine Haut, Verdauung oder Energie reagieren sensibel auf Veränderungen in der Ernährung.</legend>
+      <label><input type="radio" name="q18" value="M2"> Trifft zu</label><br>
+      <label><input type="radio" name="q18" value="M1"> Teilweise</label><br>
+      <label><input type="radio" name="q18" value="M0"> Trifft nicht zu</label>
+    </fieldset>
+
+    <button type="button" onclick="auswerten()">Ergebnis anzeigen</button>
+
+  </form>
+
+  <div id="result"></div>
+
+</div>
 
 <script>
 function auswerten() {
-  let cortisol = 0, insulin = 0, mikro = 0;
+  let C = 0, I = 0, M = 0;
 
-  const antworten = document.querySelectorAll('input[type=radio]:checked');
+  const antworten = document.querySelectorAll("input[type=radio]:checked");
   antworten.forEach(a => {
     const typ = a.value.charAt(0);
-    const punkte = parseInt(a.value.charAt(1));
-    if (typ === "C") cortisol += punkte;
-    if (typ === "I") insulin += punkte;
-    if (typ === "M") mikro += punkte;
+    const punkt = parseInt(a.value.charAt(1));
+    if (typ === "C") C += punkt;
+    if (typ === "I") I += punkt;
+    if (typ === "M") M += punkt;
   });
 
-  let resultText = "";
-
-  if (cortisol === 0 && insulin === 0 && mikro === 0) {
-    resultText = "<p>Bitte beantworten Sie alle Fragen, bevor Sie Ihr Ergebnis ansehen.</p>";
-  } else {
-    const max = Math.max(cortisol, insulin, mikro);
-    let typ = "";
-
-    if (cortisol === max && insulin === max && mikro === max) {
-      typ = "Mischtyp";
-    } else if (cortisol === max && cortisol > insulin && cortisol > mikro) {
-      typ = "Cortisol-System";
-    } else if (insulin === max && insulin > cortisol && insulin > mikro) {
-      typ = "Glukosefalle (Insulin-System)";
-    } else if (mikro === max && mikro > cortisol && mikro > insulin) {
-      typ = "Mikrobiom-System";
-    } else {
-      typ = "Mischtyp";
-    }
-
-    resultText = `
-      <h2>Ihr dominantes System:</h2>
-      <p><strong>${typ}</strong></p>
-      <p>
-       Dieses Kurzprofil zeigt Ihnen, welches Muster in Ihrem Stoffwechsel gerade dominiert.
-       Eine ausführlichere Erläuterung – inklusive typgerechter Hinweise – erhalten Sie direkt in der NutriCoach-App.
-      </p>
-      <p>
-        <a href="https://dein-tentory-link-hier" 
-           style="color:#367F82; font-weight:bold; text-decoration:none;">
-           → Jetzt NutriCoach-Programm starten
-        </a>
-      </p>
-    `;
+  if (antworten.length < 18) {
+    document.getElementById("result").innerHTML =
+      "<h2>Bitte alle Fragen beantworten.</h2>";
+    return;
   }
 
-  document.getElementById("result").innerHTML = resultText;
+  const max = Math.max(C, I, M);
+  let typ = "";
+
+  if (C === max && I === max && M === max) typ = "Mischtyp";
+  else if (C === max && C > I && C > M) typ = "Cortisol-System";
+  else if (I === max && I > C && I > M) typ = "Insulin-System (Glukosefalle)";
+  else if (M === max && M > C && M > I) typ = "Mikrobiom-System";
+  else typ = "Mischtyp";
+
+  document.getElementById("result").innerHTML =
+    "<h2>Ihr dominantes System:</h2>" +
+    "<p><strong>" + typ + "</strong></p>" +
+    "<p>Ihr ausführliches Typ-Profil – inklusive Empfehlung für Ihren Stoffwechsel – erhalten Sie direkt im NutriCoach-Programm.</p>" +
+    '<a class="cta" href="https://mynow.tentary.com/new-landing-page-1763404189">Jetzt NutriCoach-Programm starten</a>';
 }
 </script>
 
