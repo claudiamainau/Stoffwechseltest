@@ -111,13 +111,13 @@
   <h1>Ihr Stoffwechseltyp-Test</h1>
 
   <p class="intro">
-    Beantworten Sie die folgenden Aussagen spontan.  
+    Beantworten Sie die folgenden Aussagen spontan.<br>
     Es gibt kein Richtig oder Falsch – jede Antwort hilft, Ihr persönliches Muster zu erkennen.
   </p>
 
   <form id="quizForm">
 
-    <!-- 18 Fragen – ohne Nummerierung, perfekt durchmischt -->
+    <!-- 18 Fragen – ohne Nummerierung, durchmischt -->
 
     <div class="frageblock">
       <p class="frage">Ich habe häufig ein aufgeblähtes Gefühl oder träge Verdauung.</p>
@@ -275,18 +275,42 @@ function auswerten() {
 
   const max = Math.max(C, I, M);
   let typ = "";
+  let link = "";
+  let text = "";
 
-  if (C === max && I === max && M === max) typ = "Mischtyp";
-  else if (C === max && C > I && C > M) typ = "Cortisol-System";
-  else if (I === max && I > C && I > M) typ = "Insulin-System (Glukosefalle)";
-  else if (M === max && M > C && M > I) typ = "Mikrobiom-System";
-  else typ = "Mischtyp";
+  if (C === max && C > I && C > M) {
+    typ = "Cortisol-System";
+    link = "https://shop.tentary.com/p/tORnSk";
+    text = "<p>Ihr dominantes System ist das <strong>Cortisol-System</strong>. " +
+           "Hier finden Sie Ihre ausführliche Erklärung und die nächsten Schritte.</p>";
+  }
+
+  else if (I === max && I > C && I > M) {
+    typ = "Insulin-System (Glukosefalle)";
+    link = "https://shop.tentary.com/p/KyMvon";
+    text = "<p>Ihr dominantes System ist das <strong>Insulin-System</strong>. " +
+           "Hier finden Sie Ihre ausführliche Erklärung und die nächsten Schritte.</p>";
+  }
+
+  else if (M === max && M > C && M > I) {
+    typ = "Mikrobiom-System";
+    link = "https://shop.tentary.com/p/WFKYAI";
+    text = "<p>Ihr dominantes System ist das <strong>Mikrobiom-System</strong>. " +
+           "Hier finden Sie Ihre ausführliche Erklärung und die nächsten Schritte.</p>";
+  }
+
+  else {
+    typ = "Mischtyp";
+    link = "https://shop.tentary.com/p/WFKYAI";
+    text = "<p>Sie gehören zum <strong>Mischtyp</strong> – es zeigt sich keine klare Dominanz eines Systems. " +
+           "Da das Mikrobiom die Grundlage für alle Stoffwechselprozesse bildet, beginnen wir hier. " +
+           "Ihre ausführliche Erklärung finden Sie auf der folgenden Seite.</p>";
+  }
 
   document.getElementById("result").innerHTML =
-    "<h2>Ihr dominantes System:</h2>" +
-    "<p><strong>" + typ + "</strong></p>" +
-    "<p>Ihr ausführliches Typ-Profil – inklusive Empfehlung für Ihren Stoffwechsel – erhalten Sie direkt im NutriCoach-Programm.</p>" +
-    '<a class="cta" href="https://mynow.tentary.com/new-landing-page-1763404189">Jetzt NutriCoach-Programm starten</a>';
+    "<h2>Ihr Ergebnis</h2>" +
+    text +
+    '<a class="cta" href="' + link + '">Jetzt zum Typ-Ergebnis</a>';
 }
 </script>
 
