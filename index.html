@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Was blockiert Ihren Stoffwechsel?</title>
+
+<style>
+  body {
+    font-family: Calibri, sans-serif;
+    margin: 2em;
+    background: #f8f8f8;
+    color: #232E5A;
+    line-height: 1.5;
+  }
+  h1 {
+    color: #367F82;
+    text-align: center;
+  }
+  p {
+    max-width: 700px;
+    margin: 0 auto 1.5em auto;
+    text-align: center;
+  }
+
+  form {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  fieldset {
+    border: none;
+    background: white;
+    padding: 1.5em;
+    border-radius: 12px;
+    margin-bottom: 1.5em;
+    box-shadow: 0 0 5px #ccc;
+  }
+
+  legend {
+    font-weight: bold;
+    margin-bottom: .5em;
+    color: #232E5A;
+  }
+
+  button {
+    background: #367F82;
+    color: white;
+    border: none;
+    padding: 0.9em 1.6em;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+    margin: 2em auto;
+  }
+
+  button:hover {
+    background: #285a5c;
+  }
+
+  #result {
+    max-width: 700px;
+    margin: 2em auto;
+    padding: 1.5em;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0 8px #ccc;
+  }
+
+  h2 {
+    color: #367F82;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Finden Sie heraus, welcher Stoffwechseltyp Sie sind</h1>
+
+<p>
+Beantworten Sie die folgenden Fragen bitte spontan.  
+Es gibt kein Richtig oder Falsch – jede Antwort hilft, Ihr persönliches Muster zu erkennen.
+</p>
+
+<form id="quizForm">
+
+  <fieldset>
+    <legend>1. Ich fühle mich häufig innerlich angespannt, auch ohne erkennbaren Anlass.</legend>
+    <label><input type="radio" name="q1" value="C2"> Trifft zu</label><br>
+    <label><input type="radio" name="q1" value="C1"> Trifft teilweise zu</label><br>
+    <label><input type="radio" name="q1" value="C0"> Trifft nicht zu</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Nach dem Essen fühle ich mich oft müde oder unkonzentriert.</legend>
+    <label><input type="radio" name="q2" value="I2"> Trifft zu</label><br>
+    <label><input type="radio" name="q2" value="I1"> Trifft teilweise zu</label><br>
+    <label><input type="radio" name="q2" value="I0"> Trifft nicht zu</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Ich habe häufig ein aufgeblähtes Gefühl oder träge Verdauung.</legend>
+    <label><input type="radio" name="q3" value="M2"> Trifft zu</label><br>
+    <label><input type="radio" name="q3" value="M1"> Trifft teilweise zu</label><br>
+    <label><input type="radio" name="q3" value="M0"> Trifft nicht zu</label>
+  </fieldset>
+
+  <button type="button" onclick="auswerten()">Ergebnis anzeigen</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+function auswerten() {
+  let cortisol = 0, insulin = 0, mikro = 0;
+
+  const antworten = document.querySelectorAll('input[type=radio]:checked');
+  antworten.forEach(a => {
+    const typ = a.value.charAt(0);
+    const punkte = parseInt(a.value.charAt(1));
+    if (typ === "C") cortisol += punkte;
+    if (typ === "I") insulin += punkte;
+    if (typ === "M") mikro += punkte;
+  });
+
+  let resultText = "";
+
+  if (cortisol === 0 && insulin === 0 && mikro === 0) {
+    resultText = "<p>Bitte beantworten Sie alle Fragen, bevor Sie Ihr Ergebnis ansehen.</p>";
+  } else {
+    const max = Math.max(cortisol, insulin, mikro);
+    let typ = "";
+
+    if (cortisol === max && insulin === max && mikro === max) {
+      typ = "Mischtyp";
+    } else if (cortisol === max && cortisol > insulin && cortisol > mikro) {
+      typ = "Cortisol-System";
+    } else if (insulin === max && insulin > cortisol && insulin > mikro) {
+      typ = "Glukosefalle (Insulin-System)";
+    } else if (mikro === max && mikro > cortisol && mikro > insulin) {
+      typ = "Mikrobiom-System";
+    } else {
+      typ = "Mischtyp";
+    }
+
+    resultText = `
+      <h2>Ihr dominantes System:</h2>
+      <p><strong>${typ}</strong></p>
+      <p>
+       Dieses Kurzprofil zeigt Ihnen, welches Muster in Ihrem Stoffwechsel gerade dominiert.
+       Eine ausführlichere Erläuterung – inklusive typgerechter Hinweise – erhalten Sie direkt in der NutriCoach-App.
+      </p>
+      <p>
+        <a href="https://dein-tentory-link-hier" 
+           style="color:#367F82; font-weight:bold; text-decoration:none;">
+           → Jetzt NutriCoach-Programm starten
+        </a>
+      </p>
+    `;
+  }
+
+  document.getElementById("result").innerHTML = resultText;
+}
+</script>
+
+</body>
+</html>
