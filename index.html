@@ -35,19 +35,26 @@
     font-size: 1.05rem;
   }
 
-  fieldset {
-    border: none;
+  .frageblock {
     background: #ffffff;
-    padding: 18px;
+    padding: 22px 20px;
     border-radius: 14px;
     margin-bottom: 18px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.07);
   }
 
-  legend {
+  .frage {
     font-weight: 600;
-    margin-bottom: 8px;
-    font-size: 1.05rem;
+    margin-top: 0;
+    margin-bottom: 14px;
+    color: #232E5A;
+    line-height: 1.45;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    cursor: pointer;
   }
 
   button {
@@ -101,7 +108,7 @@
 <body>
 
 <div class="container">
-  <h1>Ihr Stoffwechseltyp</h1>
+  <h1>Ihr Stoffwechseltyp-Test</h1>
 
   <p class="intro">
     Beantworten Sie die folgenden Aussagen spontan.  
@@ -110,133 +117,134 @@
 
   <form id="quizForm">
 
-    <!-- AUTOMATISCH GEMISCHTE 18 FRAGEN -->
+    <!-- 18 Fragen – ohne Nummerierung, perfekt durchmischt -->
 
-    <fieldset>
-      <legend>1. Ich habe häufig ein aufgeblähtes Gefühl oder träge Verdauung.</legend>
-      <label><input type="radio" name="q1" value="M2"> Trifft zu</label><br>
-      <label><input type="radio" name="q1" value="M1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich habe häufig ein aufgeblähtes Gefühl oder träge Verdauung.</p>
+      <label><input type="radio" name="q1" value="M2"> Trifft zu</label>
+      <label><input type="radio" name="q1" value="M1"> Teilweise</label>
       <label><input type="radio" name="q1" value="M0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>2. Ich habe Schwierigkeiten, meinen Appetit zu kontrollieren – besonders bei Süßem oder schnellen Kohlenhydraten.</legend>
-      <label><input type="radio" name="q2" value="I2"> Trifft zu</label><br>
-      <label><input type="radio" name="q2" value="I1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich habe Schwierigkeiten, meinen Appetit zu kontrollieren – besonders bei Süßem oder schnellen Kohlenhydraten.</p>
+      <label><input type="radio" name="q2" value="I2"> Trifft zu</label>
+      <label><input type="radio" name="q2" value="I1"> Teilweise</label>
       <label><input type="radio" name="q2" value="I0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>3. Ich wache oft früh auf (z. B. zwischen 3 und 5 Uhr) und fühle mich dabei unruhig oder gedanklich angespannt.</legend>
-      <label><input type="radio" name="q3" value="C2"> Trifft zu</label><br>
-      <label><input type="radio" name="q3" value="C1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich wache oft früh auf und fühle mich dabei unruhig oder gedanklich angespannt.</p>
+      <label><input type="radio" name="q3" value="C2"> Trifft zu</label>
+      <label><input type="radio" name="q3" value="C1"> Teilweise</label>
       <label><input type="radio" name="q3" value="C0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>4. Ich bemerke häufig Unregelmäßigkeiten im Stuhlgang.</legend>
-      <label><input type="radio" name="q4" value="M2"> Trifft zu</label><br>
-      <label><input type="radio" name="q4" value="M1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich bemerke häufig Unregelmäßigkeiten im Stuhlgang.</p>
+      <label><input type="radio" name="q4" value="M2"> Trifft zu</label>
+      <label><input type="radio" name="q4" value="M1"> Teilweise</label>
       <label><input type="radio" name="q4" value="M0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>5. Ich fühle mich tagsüber häufig angespannt, auch wenn kein klarer Auslöser vorhanden ist.</legend>
-      <label><input type="radio" name="q5" value="C2"> Trifft zu</label><br>
-      <label><input type="radio" name="q5" value="C1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich fühle mich tagsüber häufig angespannt, auch ohne erkennbaren Auslöser.</p>
+      <label><input type="radio" name="q5" value="C2"> Trifft zu</label>
+      <label><input type="radio" name="q5" value="C1"> Teilweise</label>
       <label><input type="radio" name="q5" value="C0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>6. Nach dem Essen fühle ich mich oft müde oder unkonzentriert.</legend>
-      <label><input type="radio" name="q6" value="I2"> Trifft zu</label><br>
-      <label><input type="radio" name="q6" value="I1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Nach dem Essen fühle ich mich oft müde oder unkonzentriert.</p>
+      <label><input type="radio" name="q6" value="I2"> Trifft zu</label>
+      <label><input type="radio" name="q6" value="I1"> Teilweise</label>
       <label><input type="radio" name="q6" value="I0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>7. Ich habe das Gefühl, „unter Strom“ zu stehen – selbst in ruhigen Momenten.</legend>
-      <label><input type="radio" name="q7" value="C2"> Trifft zu</label><br>
-      <label><input type="radio" name="q7" value="C1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich habe das Gefühl, „unter Strom“ zu stehen – selbst in ruhigen Momenten.</p>
+      <label><input type="radio" name="q7" value="C2"> Trifft zu</label>
+      <label><input type="radio" name="q7" value="C1"> Teilweise</label>
       <label><input type="radio" name="q7" value="C0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>8. Ich habe häufig Heißhunger-Attacken, obwohl ich eigentlich satt sein müsste.</legend>
-      <label><input type="radio" name="q8" value="I2"> Trifft zu</label><br>
-      <label><input type="radio" name="q8" value="I1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich habe häufig Heißhunger-Attacken, obwohl ich eigentlich satt sein müsste.</p>
+      <label><input type="radio" name="q8" value="I2"> Trifft zu</label>
+      <label><input type="radio" name="q8" value="I1"> Teilweise</label>
       <label><input type="radio" name="q8" value="I0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>9. Ich habe das Gefühl, dass mein Bauch stärker auf Stresssituationen reagiert.</legend>
-      <label><input type="radio" name="q9" value="M2"> Trifft zu</label><br>
-      <label><input type="radio" name="q9" value="M1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich habe das Gefühl, dass mein Bauch stärker auf Stresssituationen reagiert.</p>
+      <label><input type="radio" name="q9" value="M2"> Trifft zu</label>
+      <label><input type="radio" name="q9" value="M1"> Teilweise</label>
       <label><input type="radio" name="q9" value="M0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>10. Ich reagiere oft mit Blähungen oder Völlegefühl, selbst nach kleinen Mahlzeiten.</legend>
-      <label><input type="radio" name="q10" value="M2"> Trifft zu</label><br>
-      <label><input type="radio" name="q10" value="M1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich reagiere oft mit Blähungen oder Völlegefühl, selbst nach kleinen Mahlzeiten.</p>
+      <label><input type="radio" name="q10" value="M2"> Trifft zu</label>
+      <label><input type="radio" name="q10" value="M1"> Teilweise</label>
       <label><input type="radio" name="q10" value="M0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>11. Wenn ich eine Mahlzeit auslasse, werde ich schnell gereizt oder fühle mich zittrig.</legend>
-      <label><input type="radio" name="q11" value="I2"> Trifft zu</label><br>
-      <label><input type="radio" name="q11" value="I1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Wenn ich eine Mahlzeit auslasse, werde ich schnell gereizt oder fühle mich zittrig.</p>
+      <label><input type="radio" name="q11" value="I2"> Trifft zu</label>
+      <label><input type="radio" name="q11" value="I1"> Teilweise</label>
       <label><input type="radio" name="q11" value="I0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>12. Ich habe das Gefühl, dass mein Körper abends schlecht „herunterfährt“.</legend>
-      <label><input type="radio" name="q12" value="C2"> Trifft zu</label><br>
-      <label><input type="radio" name="q12" value="C1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich habe das Gefühl, dass mein Körper abends schlecht „herunterfährt“.</p>
+      <label><input type="radio" name="q12" value="C2"> Trifft zu</label>
+      <label><input type="radio" name="q12" value="C1"> Teilweise</label>
       <label><input type="radio" name="q12" value="C0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>13. Ich habe oft das Gefühl, dass Stress meinen Körper stärker beeinflusst als früher.</legend>
-      <label><input type="radio" name="q13" value="C2"> Trifft zu</label><br>
-      <label><input type="radio" name="q13" value="C1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich habe oft das Gefühl, dass Stress meinen Körper stärker beeinflusst als früher.</p>
+      <label><input type="radio" name="q13" value="C2"> Trifft zu</label>
+      <label><input type="radio" name="q13" value="C1"> Teilweise</label>
       <label><input type="radio" name="q13" value="C0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>14. Ich habe häufig Lust auf Essen bei emotionalem Stress – besonders auf Süßes oder Snacks.</legend>
-      <label><input type="radio" name="q14" value="I2"> Trifft zu</label><br>
-      <label><input type="radio" name="q14" value="I1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich habe häufig Lust auf Essen bei emotionalem Stress – besonders auf Süßes oder Snacks.</p>
+      <label><input type="radio" name="q14" value="I2"> Trifft zu</label>
+      <label><input type="radio" name="q14" value="I1"> Teilweise</label>
       <label><input type="radio" name="q14" value="I0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>15. Meine Verdauung reagiert empfindlich auf bestimmte Lebensmittel.</legend>
-      <label><input type="radio" name="q15" value="M2"> Trifft zu</label><br>
-      <label><input type="radio" name="q15" value="M1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Meine Verdauung reagiert empfindlich auf bestimmte Lebensmittel.</p>
+      <label><input type="radio" name="q15" value="M2"> Trifft zu</label>
+      <label><input type="radio" name="q15" value="M1"> Teilweise</label>
       <label><input type="radio" name="q15" value="M0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>16. Nach kohlenhydratreichen Mahlzeiten habe ich oft einen Energieeinbruch.</legend>
-      <label><input type="radio" name="q16" value="I2"> Trifft zu</label><br>
-      <label><input type="radio" name="q16" value="I1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Nach kohlenhydratreichen Mahlzeiten habe ich oft einen Energieeinbruch.</p>
+      <label><input type="radio" name="q16" value="I2"> Trifft zu</label>
+      <label><input type="radio" name="q16" value="I1"> Teilweise</label>
       <label><input type="radio" name="q16" value="I0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>17. Ich schlafe in Stressphasen schlechter ein oder durch.</legend>
-      <label><input type="radio" name="q17" value="C2"> Trifft zu</label><br>
-      <label><input type="radio" name="q17" value="C1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Ich schlafe in Stressphasen schlechter ein oder durch.</p>
+      <label><input type="radio" name="q17" value="C2"> Trifft zu</label>
+      <label><input type="radio" name="q17" value="C1"> Teilweise</label>
       <label><input type="radio" name="q17" value="C0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
 
-    <fieldset>
-      <legend>18. Meine Haut, Verdauung oder Energie reagieren sensibel auf Veränderungen in der Ernährung.</legend>
-      <label><input type="radio" name="q18" value="M2"> Trifft zu</label><br>
-      <label><input type="radio" name="q18" value="M1"> Teilweise</label><br>
+    <div class="frageblock">
+      <p class="frage">Meine Haut, Verdauung oder Energie reagieren sensibel auf Veränderungen in der Ernährung.</p>
+      <label><input type="radio" name="q18" value="M2"> Trifft zu</label>
+      <label><input type="radio" name="q18" value="M1"> Teilweise</label>
       <label><input type="radio" name="q18" value="M0"> Trifft nicht zu</label>
-    </fieldset>
+    </div>
+
 
     <button type="button" onclick="auswerten()">Ergebnis anzeigen</button>
 
